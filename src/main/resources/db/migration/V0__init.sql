@@ -1,0 +1,20 @@
+CREATE SEQUENCE IF NOT EXISTS speciality_seq START WITH 1 INCREMENT BY 50;
+
+CREATE SEQUENCE IF NOT EXISTS vet_seq START WITH 1 INCREMENT BY 50;
+
+CREATE TABLE speciality
+(
+    id     BIGINT NOT NULL,
+    vet_id BIGINT,
+    CONSTRAINT pk_speciality PRIMARY KEY (id)
+);
+
+CREATE TABLE vet
+(
+    id        BIGINT NOT NULL,
+    last_name VARCHAR(255),
+    CONSTRAINT pk_vet PRIMARY KEY (id)
+);
+
+ALTER TABLE speciality
+    ADD CONSTRAINT FK_SPECIALITY_ON_VET FOREIGN KEY (vet_id) REFERENCES vet (id);
